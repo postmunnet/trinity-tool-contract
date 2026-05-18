@@ -2,6 +2,8 @@
 
 Language: English | [ไทย](README_TH.md)
 
+![CI](https://github.com/postmunnet/trinity-tool-contract/actions/workflows/ci.yml/badge.svg)
+
 Stable ABI for Trinity-compatible CLI tools.
 
 Trinity tools are not trusted because they print friendly messages. They are
@@ -68,7 +70,10 @@ trinity-tool-contract/
 │   ├── output.pass.artifact.json
 │   └── output.fail.policy.json
 ├── docs/
-│   └── CONFORMANCE.md
+│   ├── CONFORMANCE.md
+│   └── conformance.checks.yaml
+├── scripts/
+│   └── trinity-contract-test.py
 ├── CHANGELOG.md
 └── LICENSE
 ```
@@ -84,6 +89,13 @@ tool-name --input request.json > response.json
 ```
 
 stdout is machine output only. Human diagnostics go to stderr.
+
+Validate an envelope with the bundled runner:
+
+```bash
+python scripts/trinity-contract-test.py --schema input examples/input.browser.screenshot.json
+python scripts/trinity-contract-test.py --schema output examples/output.pass.artifact.json
+```
 
 ---
 
@@ -118,4 +130,3 @@ should target this repo when they need a stable public contract.
 
 - Trinity Protocol: https://github.com/postmunnet/trinity-protocol
 - browser-cli: planned
-

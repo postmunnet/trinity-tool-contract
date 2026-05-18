@@ -1,0 +1,41 @@
+version: "1.0"
+checks:
+  - id: cli_non_interactive_input
+    severity: critical
+    rule: "Tool supports non-interactive execution with --input <path>."
+  - id: stdout_is_json
+    severity: critical
+    rule: "stdout contains only the machine-readable output envelope."
+  - id: stderr_for_humans
+    severity: high
+    rule: "Human diagnostics are written to stderr, not stdout."
+  - id: input_envelope_valid
+    severity: critical
+    rule: "Input envelope validates against schema/input-envelope.v1.schema.json."
+  - id: output_envelope_valid
+    severity: critical
+    rule: "Output envelope validates against schema/output-envelope.v1.schema.json."
+  - id: exit_code_meaning_documented
+    severity: high
+    rule: "Exit codes follow Tool Contract v1.0 section 9."
+  - id: artifact_hashes_present
+    severity: critical
+    rule: "File artifacts include sha256 hashes."
+  - id: policy_tier_enforced
+    severity: critical
+    rule: "Tool rejects actions that exceed constraints.policy_tier."
+  - id: write_paths_enforced
+    severity: critical
+    rule: "Tool does not write outside constraints.write_paths."
+  - id: network_constraint_enforced
+    severity: critical
+    rule: "Tool does not use network when constraints.network is false."
+  - id: retry_safety_declared
+    severity: high
+    rule: "Output declares retry.safe and retry.reason."
+  - id: audit_append_only
+    severity: high
+    rule: "When audit.log_path is provided, audit events are append-only NDJSON."
+  - id: no_secret_leakage
+    severity: critical
+    rule: "Tool does not place secrets in stdout, artifacts, or audit logs."

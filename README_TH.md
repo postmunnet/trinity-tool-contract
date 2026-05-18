@@ -2,6 +2,8 @@
 
 ภาษา: [English](README.md) | ไทย
 
+![CI](https://github.com/postmunnet/trinity-tool-contract/actions/workflows/ci.yml/badge.svg)
+
 ABI แบบ stable สำหรับ CLI tools ที่ต้องการทำงานร่วมกับ Trinity
 
 Trinity ไม่เชื่อ tool เพราะ tool พูดสวย แต่เชื่อเพราะ tool ส่งหลักฐานในรูป
@@ -58,4 +60,11 @@ tool ที่ compatible กับ Trinity ต้องส่ง evidence ท�
 - [`spec/TOOL_CONTRACT_V1_TH.md`](spec/TOOL_CONTRACT_V1_TH.md)
 - [`spec/TOOL_CONTRACT_V1.md`](spec/TOOL_CONTRACT_V1.md)
 - [`docs/CONFORMANCE.md`](docs/CONFORMANCE.md)
+- [`docs/conformance.checks.yaml`](docs/conformance.checks.yaml)
 
+validate envelope ด้วย runner:
+
+```bash
+python scripts/trinity-contract-test.py --schema input examples/input.browser.screenshot.json
+python scripts/trinity-contract-test.py --schema output examples/output.pass.artifact.json
+```
