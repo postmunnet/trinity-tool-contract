@@ -1,0 +1,47 @@
+{
+  "contract_version": "1.0",
+  "tool": "browser-cli",
+  "tool_version": "1.0.0",
+  "run_id": "run_example_001",
+  "action": "browser.screenshot",
+  "status": "PASS",
+  "verdict": {
+    "code": "ARTIFACT_CREATED",
+    "summary": "Screenshot artifact created.",
+    "promotion_allowed": true,
+    "evidence_complete": true,
+    "decided_by": "tool"
+  },
+  "artifacts": [
+    {
+      "type": "file",
+      "path": "artifacts/screenshots/example.png",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "size_bytes": 4096,
+      "mime": "image/png",
+      "role": "screenshot",
+      "metadata": {
+        "url": "https://example.com"
+      }
+    }
+  ],
+  "logs": [
+    {
+      "stream": "stdout",
+      "path": "artifacts/logs/browser-cli.stdout.ndjson"
+    }
+  ],
+  "errors": [],
+  "retry": {
+    "safe": true,
+    "reason": "Read-only browser capture can be retried."
+  },
+  "audit": {
+    "events": ["tool.run_started", "tool.artifact_created", "tool.run_completed"]
+  },
+  "meta": {
+    "duration_ms": 842,
+    "timestamp": "2026-05-18T00:00:00Z"
+  }
+}
+

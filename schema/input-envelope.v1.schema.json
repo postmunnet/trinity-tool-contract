@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/postmunnet/trinity-tool-contract/schema/input-envelope.v1.schema.json",
+  "title": "Trinity Tool Contract Input Envelope v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contract_version", "tool", "run_id", "action", "input", "constraints"],
+  "properties": {
+    "contract_version": { "const": "1.0" },
+    "tool": { "type": "string", "minLength": 1 },
+    "tool_version": { "type": "string" },
+    "run_id": { "type": "string", "minLength": 1 },
+    "action": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*\\.[a-z][a-z0-9_]*$"
+    },
+    "input": { "type": "object" },
+    "constraints": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["policy_tier", "network", "write_paths", "timeout_ms"],
+      "properties": {
+        "policy_tier": { "enum": ["safe", "normal", "aggressive"] },
+        "network": { "type": "boolean" },
+        "write_paths": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "timeout_ms": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "artifacts": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "base_dir": { "type": "string" }
+      }
+    },
+    "audit": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "log_path": { "type": "string" }
+      }
+    },
+    "meta": { "type": "object", "additionalProperties": true }
+  }
+}
+

@@ -1,0 +1,27 @@
+{
+  "contract_version": "1.0",
+  "tool": "browser-cli",
+  "tool_version": "1.0.0",
+  "run_id": "run_example_001",
+  "action": "browser.screenshot",
+  "input": {
+    "url": "https://example.com",
+    "full_page": true
+  },
+  "constraints": {
+    "policy_tier": "normal",
+    "network": true,
+    "write_paths": ["artifacts/screenshots"],
+    "timeout_ms": 30000
+  },
+  "artifacts": {
+    "base_dir": "artifacts"
+  },
+  "audit": {
+    "log_path": "artifacts/audit/browser-cli.ndjson"
+  },
+  "meta": {
+    "requested_by": "trinity"
+  }
+}
+

@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/postmunnet/trinity-tool-contract/schema/output-envelope.v1.schema.json",
+  "title": "Trinity Tool Contract Output Envelope v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_version",
+    "tool",
+    "run_id",
+    "action",
+    "status",
+    "verdict",
+    "artifacts",
+    "errors",
+    "retry",
+    "meta"
+  ],
+  "properties": {
+    "contract_version": { "const": "1.0" },
+    "tool": { "type": "string", "minLength": 1 },
+    "tool_version": { "type": "string" },
+    "run_id": { "type": "string", "minLength": 1 },
+    "action": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*\\.[a-z][a-z0-9_]*$"
+    },
+    "status": { "enum": ["PASS", "FAIL", "ERROR"] },
+    "verdict": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "summary", "promotion_allowed", "evidence_complete", "decided_by"],
+      "properties": {
+        "code": { "type": "string", "minLength": 1 },
+        "summary": { "type": "string" },
+        "promotion_allowed": { "type": "boolean" },
+        "evidence_complete": { "type": "boolean" },
+        "decided_by": { "enum": ["tool", "verifier", "policy", "human"] }
+      }
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": ["type"],
+        "properties": {
+          "type": { "enum": ["file", "directory", "url", "reference"] },
+          "path": { "type": "string" },
+          "sha256": { "type": "string" },
+          "size_bytes": { "type": "integer", "minimum": 0 },
+          "mime": { "type": "string" },
+          "role": { "type": "string" },
+          "metadata": { "type": "object", "additionalProperties": true }
+        }
+      }
+    },
+    "logs": {
+      "type": "array",
+      "items": { "type": "object", "additionalProperties": true }
+    },
+    "errors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["code", "message", "recoverable", "category"],
+        "properties": {
+          "code": { "type": "string", "pattern": "^[A-Z][A-Z0-9_]*$" },
+          "message": { "type": "string" },
+          "recoverable": { "type": "boolean" },
+          "category": {
+            "enum": [
+              "INVALID_INPUT",
+              "POLICY_VIOLATION",
+              "PERMISSION_DENIED",
+              "TIMEOUT",
+              "DEPENDENCY_FAILURE",
+              "ARTIFACT_FAILURE",
+              "INTERNAL_ERROR"
+            ]
+          },
+          "details": { "type": "object", "additionalProperties": true }
+        }
+      }
+    },
+    "retry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["safe", "reason"],
+      "properties": {
+        "safe": { "type": "boolean" },
+        "reason": { "type": "string" },
+        "after_ms": { "type": "integer", "minimum": 0 },
+        "max_attempts": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "audit": { "type": "object", "additionalProperties": true },
+    "meta": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["duration_ms", "timestamp"],
+      "properties": {
+        "duration_ms": { "type": "integer", "minimum": 0 },
+        "timestamp": { "type": "string" }
+      }
+    }
+  }
+}
+
