@@ -67,4 +67,12 @@ validate envelope ด้วย runner:
 ```bash
 python scripts/trinity-contract-test.py --schema input examples/input.browser.screenshot.json
 python scripts/trinity-contract-test.py --schema output examples/output.pass.artifact.json
+python scripts/trinity-contract-test.py --schema output examples/output.fail.policy.json
+python scripts/trinity-contract-test.py --schema output examples/output.fail.element.json
 ```
+
+ตัวอย่าง output ชุดนี้มาจาก `browser-cli v0.3.0` จริง:
+
+- PASS พร้อม screenshot artifact
+- FAIL จาก policy/network constraint
+- FAIL จาก selector ที่หาไม่เจอ

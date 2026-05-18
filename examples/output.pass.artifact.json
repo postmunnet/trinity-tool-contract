@@ -1,47 +1,51 @@
 {
-  "contract_version": "1.0",
-  "tool": "browser-cli",
-  "tool_version": "1.0.0",
-  "run_id": "run_example_001",
-  "action": "browser.screenshot",
-  "status": "PASS",
-  "verdict": {
-    "code": "ARTIFACT_CREATED",
-    "summary": "Screenshot artifact created.",
-    "promotion_allowed": true,
-    "evidence_complete": true,
-    "decided_by": "tool"
-  },
-  "artifacts": [
-    {
-      "type": "file",
-      "path": "artifacts/screenshots/example.png",
-      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-      "size_bytes": 4096,
-      "mime": "image/png",
-      "role": "screenshot",
-      "metadata": {
-        "url": "https://example.com"
-      }
+    "contract_version": "1.0",
+    "tool": "browser-cli",
+    "tool_version": "0.3.0",
+    "run_id": "run_browser_cli_artifact_001",
+    "action": "browser.screenshot",
+    "status": "PASS",
+    "verdict": {
+        "code": "ARTIFACT_CREATED",
+        "summary": "screenshot completed and declared 1 artifact(s).",
+        "promotion_allowed": true,
+        "evidence_complete": true,
+        "decided_by": "tool"
+    },
+    "artifacts": [
+        {
+            "type": "file",
+            "path": "artifacts/contract-smoke.png",
+            "role": "screenshot",
+            "metadata": {},
+            "sha256": "61ade548d7ac3dc02c14fd3653623be91e74937a088d1baadf3419fc890bf7b7",
+            "size_bytes": 18589,
+            "mime": "image/png"
+        }
+    ],
+    "logs": [
+        {
+            "stream": "audit",
+            "path": "artifacts/audit/browser-cli.ndjson"
+        }
+    ],
+    "errors": [],
+    "retry": {
+        "safe": true,
+        "reason": "Browser capture can be retried; artifact path may be overwritten if reused."
+    },
+    "audit": {
+        "events": [
+            "tool.run_started",
+            "tool.policy_checked",
+            "tool.artifact_created",
+            "tool.run_completed"
+        ]
+    },
+    "meta": {
+        "duration_ms": 42,
+        "timestamp": "2026-05-18T19:31:48.813Z",
+        "schema": "v3",
+        "policy_tier": "safe"
     }
-  ],
-  "logs": [
-    {
-      "stream": "stdout",
-      "path": "artifacts/logs/browser-cli.stdout.ndjson"
-    }
-  ],
-  "errors": [],
-  "retry": {
-    "safe": true,
-    "reason": "Read-only browser capture can be retried."
-  },
-  "audit": {
-    "events": ["tool.run_started", "tool.artifact_created", "tool.run_completed"]
-  },
-  "meta": {
-    "duration_ms": 842,
-    "timestamp": "2026-05-18T00:00:00Z"
-  }
 }
-

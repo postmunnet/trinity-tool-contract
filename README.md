@@ -68,7 +68,8 @@ trinity-tool-contract/
 ├── examples/
 │   ├── input.browser.screenshot.json
 │   ├── output.pass.artifact.json
-│   └── output.fail.policy.json
+│   ├── output.fail.policy.json
+│   └── output.fail.element.json
 ├── docs/
 │   ├── CONFORMANCE.md
 │   └── conformance.checks.yaml
@@ -95,6 +96,8 @@ Validate an envelope with the bundled runner:
 ```bash
 python scripts/trinity-contract-test.py --schema input examples/input.browser.screenshot.json
 python scripts/trinity-contract-test.py --schema output examples/output.pass.artifact.json
+python scripts/trinity-contract-test.py --schema output examples/output.fail.policy.json
+python scripts/trinity-contract-test.py --schema output examples/output.fail.element.json
 ```
 
 ---
@@ -119,6 +122,8 @@ that emits the same Tool Contract envelope.
 
 ```text
 v1.0.0 = first frozen public ABI
+v1.0.1 = validation runner + CI
+v1.0.2 = browser-cli v0.3.0 real output examples
 ```
 
 Trinity Protocol may keep a newer draft spec internally, but external tools
@@ -129,4 +134,4 @@ should target this repo when they need a stable public contract.
 ## Related Projects
 
 - Trinity Protocol: https://github.com/postmunnet/trinity-protocol
-- browser-cli: planned
+- browser-cli: https://github.com/postmunnet/browser-cli

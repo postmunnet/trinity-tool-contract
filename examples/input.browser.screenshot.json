@@ -1,27 +1,28 @@
 {
-  "contract_version": "1.0",
-  "tool": "browser-cli",
-  "tool_version": "1.0.0",
-  "run_id": "run_example_001",
-  "action": "browser.screenshot",
-  "input": {
-    "url": "https://example.com",
-    "full_page": true
-  },
-  "constraints": {
-    "policy_tier": "normal",
-    "network": true,
-    "write_paths": ["artifacts/screenshots"],
-    "timeout_ms": 30000
-  },
-  "artifacts": {
-    "base_dir": "artifacts"
-  },
-  "audit": {
-    "log_path": "artifacts/audit/browser-cli.ndjson"
-  },
-  "meta": {
-    "requested_by": "trinity"
-  }
+    "contract_version": "1.0",
+    "tool": "browser-cli",
+    "tool_version": "0.3.0",
+    "run_id": "run_browser_cli_artifact_001",
+    "action": "browser.screenshot",
+    "input": {
+        "url": "data:text/html,<h1>Contract Smoke</h1>",
+        "path": "contract-smoke.png"
+    },
+    "constraints": {
+        "policy_tier": "safe",
+        "network": false,
+        "write_paths": [
+            "artifacts"
+        ],
+        "timeout_ms": 30000
+    },
+    "artifacts": {
+        "base_dir": "artifacts"
+    },
+    "audit": {
+        "log_path": "artifacts/audit/browser-cli.ndjson"
+    },
+    "meta": {
+        "example": "browser-cli real output"
+    }
 }
-

@@ -1,0 +1,48 @@
+{
+    "contract_version": "1.0",
+    "tool": "browser-cli",
+    "tool_version": "0.3.0",
+    "run_id": "run_browser_cli_element_001",
+    "action": "browser.text",
+    "status": "FAIL",
+    "verdict": {
+        "code": "ELEMENT_NOT_FOUND",
+        "summary": "Not found: #does-not-exist",
+        "promotion_allowed": false,
+        "evidence_complete": true,
+        "decided_by": "tool"
+    },
+    "artifacts": [],
+    "logs": [],
+    "errors": [
+        {
+            "code": "ELEMENT_NOT_FOUND",
+            "message": "Not found: #does-not-exist",
+            "recoverable": true,
+            "category": "INVALID_INPUT",
+            "details": {
+                "verb": "text",
+                "args": [
+                    "#does-not-exist"
+                ]
+            }
+        }
+    ],
+    "retry": {
+        "safe": true,
+        "reason": "Read-only DOM text extraction can be retried."
+    },
+    "audit": {
+        "events": [
+            "tool.run_started",
+            "tool.policy_checked",
+            "tool.run_failed"
+        ]
+    },
+    "meta": {
+        "duration_ms": 13,
+        "timestamp": "2026-05-18T19:36:17.535Z",
+        "schema": "v3",
+        "policy_tier": "safe"
+    }
+}
